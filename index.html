@@ -730,4 +730,661 @@
             aria-label="Instagram de gorkaurietaphoto"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H
+              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+            </svg>
+            <span>gorkaurietaphoto</span>
+          </a>
+
+          <a
+            class="social-link"
+            href="https://www.facebook.com/profile.php?id=61594318167234"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook de gorkaurietaphoto"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4z" />
+            </svg>
+            <span>gorkaurietaphoto</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Silueta del recorrido a la derecha -->
+      <div class="course-box">
+        <div class="course-svg-wrap">
+          <svg class="course-svg" viewBox="0 0 540 240" fill="none" role="img" aria-label="Silueta del recorrido 14.3 KM · Zalla - Balmaseda - Zalla">
+            <path
+              d="M178 24 C185 24, 191 34, 198 42 C206 50, 224 47, 242 46 C265 45, 295 40, 318 45 C338 50, 355 58, 382 62 C412 66, 442 64, 464 72 C478 77, 484 70, 494 74 C502 77, 502 92, 492 94 C480 96, 472 88, 460 98 C444 112, 428 136, 412 158 C398 177, 382 194, 362 198 C351 200, 346 190, 344 176 C342 162, 336 155, 328 164 C321 172, 316 176, 308 166 C300 156, 292 156, 282 162 C268 170, 250 162, 234 156 C214 148, 192 146, 178 156 C165 165, 160 182, 148 196 C132 214, 102 222, 74 226 C58 228, 48 222, 54 210 C64 192, 92 178, 114 162 C134 147, 146 128, 152 104 C157 84, 154 64, 160 44 C164 31, 170 24, 178 24 Z"
+              stroke="#FFFFFF"
+              stroke-width="2.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div class="course-caption">
+            <span>14.3 KM · Zalla - Balmaseda - Zalla</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Buscador por dorsal y selector de álbum -->
+    <section class="search-panel" aria-label="Buscador de fotografías por dorsal">
+      <div class="search-top-row">
+        <h2>Buscar por dorsal</h2>
+        <div class="album-tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="tabAll" onclick="setActiveView('all')">
+            Todas las fotos (<span id="countAll">0</span>)
+          </button>
+          <button type="button" class="tab-btn" id="tabNoBib" onclick="setActiveView('no-bib')">
+            Álbum: Sin dorsal visible (<span id="countNoBib">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <form class="search-form" onsubmit="handleSearchSubmit(event)">
+        <div class="search-input-wrap">
+          <label for="bibInput">Número de dorsal</label>
+          <div class="search-input-row">
+            <input
+              type="text"
+              id="bibInput"
+              placeholder="Ej. 124"
+              inputmode="numeric"
+              oninput="handleSearchInput()"
+            />
+            <button type="submit" class="btn-lime">Buscar</button>
+            <button type="button" class="btn-ghost" onclick="clearSearch()">Limpiar</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Galería visible nada más entrar debajo del buscador -->
+    <section class="gallery-section" aria-label="Galería de fotografías">
+      <div class="gallery-header">
+        <div class="gallery-title" id="galleryHeading">Todas las fotos de la carrera</div>
+        <div class="gallery-count" id="gallerySubcount">Descarga gratuita en resolución original</div>
+      </div>
+      <div class="photo-grid" id="photoGrid"></div>
+    </section>
+  </div>
+
+  <!-- Botón discreto en la esquina inferior derecha -->
+  <button type="button" class="photographer-fab" onclick="openPhotographerModal()">
+    Acceso fotógrafo
+  </button>
+
+  <!-- Modal PIN del fotógrafo -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <h3 id="pinModalTitle">Acceso fotógrafo</h3>
+        <button type="button" class="close-btn" onclick="closeModal('pinModal')" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="status-note" style="margin-top: 0; margin-bottom: 12px;">
+        Introduce tu PIN privado para subir y gestionar las fotografías.
+      </p>
+      <form onsubmit="verifyPin(event)">
+        <input
+          type="password"
+          id="pinInput"
+          placeholder="PIN de acceso"
+          inputmode="numeric"
+          autocomplete="off"
+        />
+        <div class="error-text" id="pinError"></div>
+        <div style="margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn-ghost" onclick="closeModal('pinModal')">Cancelar</button>
+          <button type="submit" class="btn-lime">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Panel del Fotógrafo -->
+  <div class="modal-backdrop" id="photographerModal" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="panelTitle">Panel del fotógrafo · gorkaurietaphoto</h3>
+        <button type="button" class="close-btn" onclick="closeModal('photographerModal')" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div
+        class="upload-dropzone"
+        id="dropzone"
+        ondragover="handleDragOver(event)"
+        ondragleave="handleDragLeave(event)"
+        ondrop="handleDrop(event)"
+      >
+        <p style="font-weight: 600; margin-bottom: 6px;">
+          Sube fotografías manteniendo su resolución original
+        </p>
+        <p class="status-note" style="margin-top: 0; margin-bottom: 12px;">
+          Puedes indicar dorsales por defecto (separados por coma) o dejarlo vacío para enviarlas automáticamente al álbum <strong>Sin dorsal visible</strong>.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px;">
+          <input
+            type="text"
+            id="batchBibsInput"
+            placeholder="Dorsales opcionales (ej. 124, 308)"
+            style="max-width: 240px;"
+          />
+          <label class="btn-lime" style="cursor: pointer;">
+            Seleccionar fotos
+            <input
+              type="file"
+              id="filePicker"
+              accept="image/*"
+              multiple
+              style="display: none;"
+              onchange="handleFileSelect(event)"
+            />
+          </label>
+        </div>
+        <div class="status-note" id="uploadStatus">Listo para recibir imágenes.</div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+        <strong>Fotos subidas (<span id="manageCount">0</span>)</strong>
+        <button type="button" class="btn-danger" onclick="clearAllPhotos()">Borrar todas las fotos</button>
+      </div>
+
+      <div class="manage-list" id="manageList"></div>
+    </div>
+  </div>
+
+  <!-- Modal Lightbox para ver a tamaño completo y descargar -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="modal-card lightbox-card">
+      <div class="modal-head">
+        <h3 id="lightboxTitle">Fotografía</h3>
+        <button type="button" class="close-btn" onclick="closeModal('lightboxModal')" aria-label="Cerrar">&times;</button>
+      </div>
+      <img id="lightboxImage" class="lightbox-img" src="" alt="" />
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <div id="lightboxBibs" class="bib-tags"></div>
+        <a id="lightboxDownload" class="btn-lime" style="text-decoration: none;" download>
+          Descargar resolución original
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "zbz_143km_gorkaurietaphoto_photos_v1";
+    const PIN_KEY = "zbz_143km_photographer_pin_v1";
+    const DEFAULT_PIN = "7463";
+
+    let photos = [];
+    let activeView = "all"; // 'all' | 'no-bib'
+    let searchQuery = "";
+    let isPhotographerUnlocked = false;
+
+    // IndexedDB para almacenar imágenes a resolución original sin límite estrecho de localStorage
+    const DB_NAME = "ZBZ_Photo_DB";
+    const STORE_NAME = "originals";
+
+    function openPhotoDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveOriginalBlob(id, file) {
+      const db = await openPhotoDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put({
+          id,
+          blob: file,
+          name: file.name || `zbz_${id}.jpg`,
+          type: file.type || "image/jpeg"
+        });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getOriginalRecord(id) {
+      const db = await openPhotoDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteOriginalBlob(id) {
+      const db = await openPhotoDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function clearAllBlobs() {
+      const db = await openPhotoDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function loadMetadata() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        photos = raw ? JSON.parse(raw) : [];
+      } catch {
+        photos = [];
+      }
+    }
+
+    function saveMetadata() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
+    }
+
+    function getActivePin() {
+      return localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
+    }
+
+    function parseBibs(rawText) {
+      if (!rawText) return [];
+      const matches = String(rawText).match(/\d+/g);
+      if (!matches) return [];
+      return [...new Set(matches.map((n) => String(parseInt(n, 10))))];
+    }
+
+    async function createThumbnailDataUrl(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 680;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          img.onerror = () => resolve(ev.target.result);
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f.type.startsWith("image/"));
+      if (!files.length) return;
+
+      const defaultBibs = parseBibs(document.getElementById("batchBibsInput").value);
+      const statusEl = document.getElementById("uploadStatus");
+      statusEl.textContent = `Subiendo ${files.length} foto(s) a resolución original...`;
+
+      for (const file of files) {
+        const id = `photo_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        await saveOriginalBlob(id, file);
+        const thumb = await createThumbnailDataUrl(file);
+        photos.unshift({
+          id,
+          name: file.name || "foto_zbz.jpg",
+          thumb,
+          bibs: [...defaultBibs],
+          uploadedAt: new Date().toISOString()
+        });
+      }
+
+      saveMetadata();
+      statusEl.textContent = `${files.length} foto(s) añadida(s) correctamente.`;
+      renderAll();
+    }
+
+    function handleFileSelect(event) {
+      addFiles(event.target.files);
+      event.target.value = "";
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById("dropzone").classList.add("dragover");
+    }
+
+    function handleDragLeave() {
+      document.getElementById("dropzone").classList.remove("dragover");
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById("dropzone").classList.remove("dragover");
+      if (e.dataTransfer && e.dataTransfer.files) {
+        addFiles(e.dataTransfer.files);
+      }
+    }
+
+    function updatePhotoBibs(photoId, rawInput) {
+      const item = photos.find((p) => p.id === photoId);
+      if (!item) return;
+      item.bibs = parseBibs(rawInput);
+      saveMetadata();
+      renderAll();
+    }
+
+    async function deletePhoto(photoId) {
+      photos = photos.filter((p) => p.id !== photoId);
+      await deleteOriginalBlob(photoId);
+      saveMetadata();
+      renderAll();
+    }
+
+    async function clearAllPhotos() {
+      if (!photos.length) return;
+      photos = [];
+      await clearAllBlobs();
+      saveMetadata();
+      renderAll();
+    }
+
+    function setActiveView(view) {
+      activeView = view;
+      document.getElementById("tabAll").classList.toggle("active", view === "all");
+      document.getElementById("tabNoBib").classList.toggle("active", view === "no-bib");
+      renderGallery();
+    }
+
+    function handleSearchInput() {
+      searchQuery = document.getElementById("bibInput").value.trim();
+      if (searchQuery && activeView !== "all") {
+        setActiveView("all");
+      } else {
+        renderGallery();
+      }
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      searchQuery = document.getElementById("bibInput").value.trim();
+      if (searchQuery && activeView !== "all") {
+        setActiveView("all");
+      } else {
+        renderGallery();
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById("bibInput").value = "";
+      searchQuery = "";
+      renderGallery();
+    }
+
+    async function triggerOriginalDownload(photoId, fallbackName) {
+      const rec = await getOriginalRecord(photoId);
+      if (!rec || !rec.blob) return;
+      const url = URL.createObjectURL(rec.blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = rec.name || fallbackName || "zbz_original.jpg";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function openLightbox(photoId) {
+      const photo = photos.find((p) => p.id === photoId);
+      if (!photo) return;
+      const rec = await getOriginalRecord(photoId);
+      const imgUrl = rec && rec.blob ? URL.createObjectURL(rec.blob) : photo.thumb;
+
+      document.getElementById("lightboxTitle").textContent = photo.name;
+      const imgEl = document.getElementById("lightboxImage");
+      imgEl.src = imgUrl;
+
+      const bibsContainer = document.getElementById("lightboxBibs");
+      bibsContainer.innerHTML = "";
+      if (photo.bibs.length) {
+        photo.bibs.forEach((b) => {
+          const span = document.createElement("span");
+          span.className = "bib-pill";
+          span.textContent = `Dorsal ${b}`;
+          bibsContainer.appendChild(span);
+        });
+      } else {
+        const span = document.createElement("span");
+        span.className = "bib-pill no-bib";
+        span.textContent = "Sin dorsal visible";
+        bibsContainer.appendChild(span);
+      }
+
+      const dlBtn = document.getElementById("lightboxDownload");
+      dlBtn.href = imgUrl;
+      dlBtn.download = (rec && rec.name) || photo.name || "zbz_original.jpg";
+
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("photoGrid");
+      const heading = document.getElementById("galleryHeading");
+      const subcount = document.getElementById("gallerySubcount");
+
+      const noBibPhotos = photos.filter((p) => !p.bibs || p.bibs.length === 0);
+      document.getElementById("countAll").textContent = String(photos.length);
+      document.getElementById("countNoBib").textContent = String(noBibPhotos.length);
+
+      let list = [];
+      if (activeView === "no-bib") {
+        list = noBibPhotos;
+        heading.textContent = "Álbum: Sin dorsal visible";
+      } else if (searchQuery) {
+        const normalizedQuery = String(parseInt(searchQuery, 10) || searchQuery);
+        list = photos.filter((p) =>
+          (p.bibs || []).some((b) => b === normalizedQuery || b.includes(searchQuery))
+        );
+        heading.textContent = `Resultados para el dorsal "${searchQuery}"`;
+      } else {
+        list = photos;
+        heading.textContent = "Todas las fotos de la carrera";
+      }
+
+      subcount.textContent = `${list.length} ${list.length === 1 ? "foto" : "fotos"} · Descarga gratuita a resolución original`;
+
+      grid.innerHTML = "";
+
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent =
+          activeView === "no-bib"
+            ? "No hay fotos en el álbum de sin dorsal visible."
+            : searchQuery
+            ? `No se han encontrado fotos con el dorsal "${searchQuery}".`
+            : "Aún no hay fotos publicadas. Entra en Acceso fotógrafo para empezar a subirlas.";
+        grid.appendChild(empty);
+        return;
+      }
+
+      list.forEach((photo) => {
+        const card = document.createElement("article");
+        card.className = "photo-card";
+
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "photo-thumb-wrap";
+        thumbWrap.onclick = () => openLightbox(photo.id);
+
+        const img = document.createElement("img");
+        img.src = photo.thumb;
+        img.alt = photo.bibs.length
+          ? `Corredor dorsal ${photo.bibs.join(", ")}`
+          : "Fotografía sin dorsal visible";
+        img.loading = "lazy";
+        thumbWrap.appendChild(img);
+
+        const body = document.createElement("div");
+        body.className = "photo-body";
+
+        const tags = document.createElement("div");
+        tags.className = "bib-tags";
+        if (photo.bibs.length) {
+          photo.bibs.forEach((bib) => {
+            const pill = document.createElement("span");
+            pill.className = "bib-pill";
+            pill.textContent = `Dorsal ${bib}`;
+            tags.appendChild(pill);
+          });
+        } else {
+          const pill = document.createElement("span");
+          pill.className = "bib-pill no-bib";
+          pill.textContent = "Sin dorsal visible";
+          tags.appendChild(pill);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "photo-actions";
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "download-btn";
+        dlBtn.textContent = "Descargar original";
+        dlBtn.onclick = () => triggerOriginalDownload(photo.id, photo.name);
+
+        actions.appendChild(dlBtn);
+        body.appendChild(tags);
+        body.appendChild(actions);
+
+        card.appendChild(thumbWrap);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderManageList() {
+      const container = document.getElementById("manageList");
+      document.getElementById("manageCount").textContent = String(photos.length);
+      container.innerHTML = "";
+
+      if (!photos.length) {
+        container.innerHTML = `<p class="status-note">No hay fotografías subidas todavía.</p>`;
+        return;
+      }
+
+      photos.forEach((photo) => {
+        const row = document.createElement("div");
+        row.className = "manage-item";
+
+        const img = document.createElement("img");
+        img.src = photo.thumb;
+        img.alt = photo.name;
+
+        const info = document.createElement("div");
+        const nameEl = document.createElement("div");
+        nameEl.style.fontWeight = "600";
+        nameEl.style.fontSize = "0.9rem";
+        nameEl.textContent = photo.name;
+
+        const controls = document.createElement("div");
+        controls.className = "manage-controls";
+        controls.style.marginTop = "6px";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = photo.bibs.join(", ");
+        input.placeholder = "Dorsales (vacío = sin dorsal)";
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "btn-ghost";
+        saveBtn.textContent = "Guardar dorsales";
+        saveBtn.onclick = () => updatePhotoBibs(photo.id, input.value);
+
+        controls.appendChild(input);
+        controls.appendChild(saveBtn);
+        info.appendChild(nameEl);
+        info.appendChild(controls);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger";
+        delBtn.textContent = "Eliminar";
+        delBtn.onclick = () => deletePhoto(photo.id);
+
+        row.appendChild(img);
+        row.appendChild(info);
+        row.appendChild(delBtn);
+        container.appendChild(row);
+      });
+    }
+
+    function renderAll() {
+      renderGallery();
+      if (isPhotographerUnlocked) {
+        renderManageList();
+      }
+    }
+
+    function openPhotographerModal() {
+      if (isPhotographerUnlocked) {
+        renderManageList();
+        document.getElementById("photographerModal").classList.add("open");
+        return;
+      }
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").textContent = "";
+      document.getElementById("pinModal").classList.add("open");
+      setTimeout(() => document.getElementById("pinInput").focus(), 60);
+    }
+
+    function verifyPin(e) {
+      e.preventDefault();
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === getActivePin()) {
+        isPhotographerUnlocked = true;
+        closeModal("pinModal");
+        renderManageList();
+        document.getElementById("photographerModal").classList.add("open");
+      } else {
+        document.getElementById("pinError").textContent = "PIN incorrecto.";
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        ["pinModal", "photographerModal", "lightboxModal"].forEach(closeModal);
+      }
+    });
+
+    loadMetadata();
+    renderAll();
+  </script>
+</body>
+</html>
