@@ -75,7 +75,7 @@
 
     .zbz-logo-svg {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       height: auto;
       display: block;
     }
@@ -663,45 +663,76 @@
     <!-- Cabecera principal -->
     <header class="hero-header">
       <div class="brand-block">
-        <!-- Logotipo oficial ZBZ Zalla-Balma-Zalla Herri Krosa -->
-        <svg class="zbz-logo-svg" viewBox="0 0 520 175" fill="none" role="img" aria-label="ZBZ Zalla-Balma-Zalla Herri Krosa">
-          <!-- Perfil montañoso superior -->
+        <!-- Logotipo ZBZ Zalla-Balma-Zalla Herri Krosa -->
+        <svg class="zbz-logo-svg" viewBox="0 0 540 220" fill="none" role="img" aria-label="ZBZ Zalla-Balma-Zalla Herri Krosa">
+          <defs>
+            <clipPath id="zbzTopClip">
+              <rect x="0" y="38" width="540" height="58" />
+            </clipPath>
+            <clipPath id="zbzBottomClip">
+              <rect x="0" y="114" width="540" height="62" />
+            </clipPath>
+          </defs>
+
+          <!-- Línea de montaña superior -->
           <path
-            d="M42 26 L84 18 L124 23 L166 10 L212 20 L260 12 L312 21 L368 15 L422 22 L478 17"
+            d="M28 42 C48 41, 66 36, 86 24 C102 15, 118 28, 136 25 C154 22, 174 28, 198 22 C222 16, 246 25, 272 20 C294 16, 308 10, 326 11 C344 12, 356 26, 378 27 C402 28, 426 22, 452 27 C474 31, 492 38, 514 40"
             stroke="#FFFFFF"
             stroke-width="2.4"
             stroke-linecap="round"
             stroke-linejoin="round"
           />
-          <!-- Letras Z B Z -->
+
+          <!-- ZBZ superior (sobre la franja) -->
+          <g clip-path="url(#zbzTopClip)">
+            <text
+              x="270"
+              y="148"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="Georgia, 'Times New Roman', serif"
+              font-size="136"
+              font-weight="900"
+              letter-spacing="18"
+            >ZBZ</text>
+          </g>
+
+          <!-- Franja central ZALLA-BALMA-ZALLA -->
           <text
-            x="45"
-            y="84"
+            x="270"
+            y="105"
+            text-anchor="middle"
             fill="#FFFFFF"
-            font-family="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif"
-            font-size="70"
-            letter-spacing="8"
-          >ZBZ</text>
-          <!-- Franja ZALLA-BALMA-ZALLA -->
-          <rect x="42" y="94" width="338" height="24" fill="#111510" />
-          <text
-            x="46"
-            y="111"
-            fill="#FFFFFF"
-            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-            font-size="16.5"
-            font-weight="700"
-            letter-spacing="3.5"
-          >ZALLA-BALMA-ZALLA</text>
-          <!-- HERRI KROSA -->
-          <text
-            x="47"
-            y="144"
-            fill="#FFFFFF"
-            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-            font-size="23"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="17.5"
             font-weight="600"
-            letter-spacing="7.5"
+            letter-spacing="11"
+          >ZALLA-BALMA-ZALLA</text>
+
+          <!-- ZBZ inferior (bajo la franja) -->
+          <g clip-path="url(#zbzBottomClip)">
+            <text
+              x="270"
+              y="148"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="Georgia, 'Times New Roman', serif"
+              font-size="136"
+              font-weight="900"
+              letter-spacing="18"
+            >ZBZ</text>
+          </g>
+
+          <!-- HERRI KROSA inferior -->
+          <text
+            x="270"
+            y="204"
+            text-anchor="middle"
+            fill="#FFFFFF"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="22"
+            font-weight="500"
+            letter-spacing="14"
           >HERRI KROSA</text>
         </svg>
 
